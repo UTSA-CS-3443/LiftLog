@@ -3,7 +3,6 @@ package edu.utsa.cs3443.liftlog.Controller;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
-import javafx.scene.control.Button;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.layout.BorderPane;
 
@@ -56,6 +55,6 @@ public class MainScreenController {
 
     @FXML
     private void onSettingsClick(){
-        loadScene("/edu/utsa/cs3443/liftlog/XML Files/Settings.fxml");
+        loadScene("/edu/utsa/cs3443/liftlog/XML Files/Converter.fxml");
     }
 }

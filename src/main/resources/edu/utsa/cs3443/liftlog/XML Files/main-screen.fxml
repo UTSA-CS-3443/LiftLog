@@ -1,24 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.image.*?>
-<?import javafx.scene.layout.*?>
-<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
-<BorderPane fx:id="rootWindow" prefHeight="750.0" prefWidth="1100.0" style="-fx-background-color: #121416;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.utsa.cs3443.liftlog.Controller.MainScreenController">
+<BorderPane fx:id="rootWindow" prefHeight="750.0" prefWidth="1100.0" style="-fx-background-color: #121416;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.utsa.cs3443.liftlog.Controller.MainScreenController">
    <fx:define>
-      <ToggleGroup fx:id="menuButtons"/>
+      <ToggleGroup fx:id="menuButtons" />
    </fx:define>
    <left>
       <VBox prefHeight="750.0" prefWidth="200.0" style="-fx-background-color: #242424;" BorderPane.alignment="CENTER">
          <padding>
-            <Insets top="10" left="10" right="10"/>
+            <Insets left="10" right="10" top="10" />
          </padding>
          <children>
             <Label text="Lift Log" textFill="WHITE">
                <VBox.margin>
-                  <Insets top="20" left="10" right="20" bottom="10"/>
+                  <Insets bottom="10" left="10" right="20" top="20" />
                </VBox.margin>
                <font>
                   <Font name="Inter Regular" size="32.0" />
@@ -29,46 +33,51 @@
                   </ImageView>
                </graphic>
             </Label>
-            <ToggleButton fx:id="HomeButton" toggleGroup="$menuButtons" onAction="#onHomeClick" prefHeight="15" prefWidth="140" style="-fx-background-color: #333333;-fx-background-radius: 5;" mnemonicParsing="false" text="Home" textFill="#b3b3b3" alignment="CENTER_LEFT">
+
+            <ToggleButton fx:id="HomeButton" alignment="CENTER_LEFT" mnemonicParsing="false" onAction="#onHomeClick" prefHeight="15" prefWidth="140" style="-fx-background-color: #333333; -fx-background-radius: 5; -fx-cursor: hand;" text="Home" textFill="#b3b3b3" toggleGroup="$menuButtons">
                <VBox.margin>
-                  <Insets top="5" bottom="5"/>
+                  <Insets bottom="5" top="5" />
                </VBox.margin>
                <graphic>
                   <ImageView fitHeight="15" fitWidth="15">
-                   <Image url="@../images/HomeLogo.png"/>
-                  </ImageView>
-            </graphic>
-            </ToggleButton>
-            <ToggleButton fx:id="AddWorkoutButton" toggleGroup="$menuButtons" onAction="#onAddWorkoutClick" prefHeight="15" prefWidth="140" style="-fx-background-color: #333333;-fx-background-radius: 5;" mnemonicParsing="false" text="Add Workout" textFill="#b3b3b3" alignment="CENTER_LEFT">
-               <VBox.margin>
-                  <Insets top="5" bottom="5"/>
-               </VBox.margin>
-               <graphic>
-                  <ImageView fitHeight="15" fitWidth="15">
-                     <Image url="@../images/AddWorkoutLogo.png"/>
+                     <Image url="@../images/HomeLogo.png" />
                   </ImageView>
                </graphic>
             </ToggleButton>
-            <ToggleButton fx:id="HistoryButton" toggleGroup="$menuButtons" onAction="#onHistoryClick" prefHeight="15" prefWidth="140" style="-fx-background-color: #333333;-fx-background-radius: 5;" mnemonicParsing="false" text="Workout History" textFill="#b3b3b3" alignment="CENTER_LEFT">
+
+            <ToggleButton fx:id="AddWorkoutButton" alignment="CENTER_LEFT" mnemonicParsing="false" onAction="#onAddWorkoutClick" prefHeight="15" prefWidth="140" style="-fx-background-color: #333333; -fx-background-radius: 5; -fx-cursor: hand;" text="Add Workout" textFill="#b3b3b3" toggleGroup="$menuButtons">
                <VBox.margin>
-                  <Insets top="5" bottom="5"/>
+                  <Insets bottom="5" top="5" />
                </VBox.margin>
                <graphic>
                   <ImageView fitHeight="15" fitWidth="15">
-                     <Image url="@../images/HistoryLogo.png"/>
+                     <Image url="@../images/AddWorkoutLogo.png" />
                   </ImageView>
                </graphic>
             </ToggleButton>
-            <ToggleButton fx:id="SettingsButton" toggleGroup="$menuButtons" onAction="#onSettingsClick" prefHeight="15" prefWidth="140" style="-fx-background-color: #333333;-fx-background-radius: 5;" mnemonicParsing="false" text="Settings" textFill="#b3b3b3" alignment="CENTER_LEFT">
+
+            <ToggleButton fx:id="HistoryButton" alignment="CENTER_LEFT" mnemonicParsing="false" onAction="#onHistoryClick" prefHeight="15" prefWidth="140" style="-fx-background-color: #333333; -fx-background-radius: 5; -fx-cursor: hand;" text="Workout History" textFill="#b3b3b3" toggleGroup="$menuButtons">
                <VBox.margin>
-                  <Insets top="5" bottom="5"/>
+                  <Insets bottom="5" top="5" />
                </VBox.margin>
                <graphic>
                   <ImageView fitHeight="15" fitWidth="15">
-                     <Image url="@../images/SettingsLogo.png"/>
+                     <Image url="@../images/HistoryLogo.png" />
                   </ImageView>
                </graphic>
             </ToggleButton>
-         </children></VBox>
+
+            <ToggleButton fx:id="SettingsButton" alignment="CENTER_LEFT" mnemonicParsing="false" onAction="#onSettingsClick" prefHeight="15" prefWidth="140" style="-fx-background-color: #333333; -fx-background-radius: 5; -fx-cursor: hand;" text="Converter" textFill="#b3b3b3" toggleGroup="$menuButtons">
+               <VBox.margin>
+                  <Insets bottom="5" top="5" />
+               </VBox.margin>
+               <graphic>
+                  <ImageView fitHeight="15" fitWidth="15">
+                     <Image url="@../images/ConverterLogo.png" />
+                  </ImageView>
+               </graphic>
+            </ToggleButton>
+         </children>
+      </VBox>
    </left>
 </BorderPane>

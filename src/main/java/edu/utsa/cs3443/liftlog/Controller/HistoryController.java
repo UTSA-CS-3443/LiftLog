@@ -79,11 +79,11 @@ public class HistoryController {
             HBox.setHgrow(space, Priority.ALWAYS);
             row.setAlignment(Pos.CENTER_LEFT);
             row.setPadding(new Insets(12, 20, 12, 20));
-            row.setStyle("-fx-background-color: #757575; -fx-background-radius: 10;");
+            row.setStyle("-fx-background-color: #242729; -fx-background-radius: 10;");
             nameLabel.setStyle("-fx-text-fill: #FFFFFF; -fx-font-size: 20px;");
             descriptionLabel.setStyle("-fx-text-fill: #FFFFFF; -fx-font-size: 15px;");
-            editButton.setStyle("-fx-background-color: #121416; -fx-text-fill: #FFFFFF;");
-            deleteButton.setStyle("-fx-background-color: #C61A1A; -fx-text-fill: #FFFFFF;");
+            editButton.setStyle("-fx-background-color: #121416; -fx-text-fill: #FFFFFF; -fx-cursor: hand;");
+            deleteButton.setStyle("-fx-background-color: #C61A1A; -fx-text-fill: #FFFFFF; -fx-cursor: hand;");
 
             deleteButton.setOnAction(e -> {
                 Workout selectedWorkout = getItem();
@@ -126,6 +126,8 @@ public class HistoryController {
         final Button confirmDelete = new Button("Delete");
 
         HBox buttons = new HBox(10, cancelButton, confirmDelete);
+        cancelButton.setStyle("-fx-cursor: hand;");
+        confirmDelete.setStyle("-fx-cursor: hand;");
         VBox box = new VBox(15, buttons);
         box.setPadding(new Insets(20));
         box.setStyle("-fx-background-color: #242424;");

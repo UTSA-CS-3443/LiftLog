@@ -13,7 +13,7 @@ import javafx.scene.control.Label;
  *
  * @author akhandaker06
  */
-public class SettingsController {
+public class ConverterController {
 
     private WorkoutManager workoutManager;
 

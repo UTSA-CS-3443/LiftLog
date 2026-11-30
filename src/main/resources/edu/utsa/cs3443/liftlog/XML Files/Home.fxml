@@ -52,9 +52,9 @@
                            <children>
                               <AnchorPane prefHeight="200.0" prefWidth="200.0">
                                  <children>
-                                    <Button fx:id="viewAllButton" alignment="TOP_LEFT" layoutX="100.0" layoutY="14.0" mnemonicParsing="false" onAction="#onViewAllClick" text="View All">
+                                    <Button fx:id="viewAllButton" alignment="TOP_LEFT" layoutX="105.0" layoutY="17.0" mnemonicParsing="false" onAction="#onViewAllClick" style="-fx-background-color: #121416; -fx-font-weight: bold; -fx-font-size: 20px; -fx-cursor: hand;" text="View All" textFill="#22c55e">
                                        <font>
-                                          <Font size="18.0" />
+                                          <Font size="20.0" />
                                        </font>
                                     </Button>
                                  </children>
