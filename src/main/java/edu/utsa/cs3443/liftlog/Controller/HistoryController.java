@@ -92,23 +92,28 @@ public class HistoryController {
                 }
             });
 
-            editButton.setOnAction(e -> { editScreen();});
+            editButton.setOnAction(e -> {
+                Workout selectedWorkout = getItem();
+                if (selectedWorkout != null) {
+                    editScreen(selectedWorkout);
+                }
+            });
         }
 
-            @Override
-            protected void updateItem(Workout workout, boolean empty) {
-                super.updateItem(workout, empty);
-                if (empty || workout == null) {
-                    setText(null);
-                    setGraphic(null);
-                    return;
-                }
-                nameLabel.setText(workout.getWorkoutName());
-                String dateText = (workout.getDate() != null) ? dateFormate.format(workout.getDate()) : "Unknown date";
-                descriptionLabel.setText(dateText);
+        @Override
+        protected void updateItem(Workout workout, boolean empty) {
+            super.updateItem(workout, empty);
+            if (empty || workout == null) {
                 setText(null);
-                setGraphic(row);
+                setGraphic(null);
+                return;
             }
+            nameLabel.setText(workout.getWorkoutName());
+            String dateText = (workout.getDate() != null) ? dateFormate.format(workout.getDate()) : "Unknown date";
+            descriptionLabel.setText(dateText);
+            setText(null);
+            setGraphic(row);
+        }
 
     }
     private void deleteConfirmation(Workout workout) {
@@ -142,10 +147,12 @@ public class HistoryController {
         deleteStage.showAndWait();
     }
 
-    private void editScreen(){
+    private void editScreen(Workout workout){
         try{
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/edu/utsa/cs3443/liftlog/XML Files/EditWorkout.fxml"));
             Parent screen = loader.load();
+            EditWorkoutController controller = loader.getController();
+            controller.setWorkout(workout);
             BorderPane root = (BorderPane) HistoryList.getScene().getRoot();
             root.setCenter(screen);
         } catch (IOException e) {

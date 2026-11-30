@@ -1,3 +1,4 @@
+
 package edu.utsa.cs3443.liftlog.model;
 
 import java.io.*;
@@ -41,7 +42,7 @@ public class WorkoutManager {
         }
         return null;
     }
-    
+
     public void loadWorkouts() throws IOException {
         try(BufferedReader reader = new BufferedReader(new FileReader(fileName))) {
             String firstLine = reader.readLine();
@@ -119,6 +120,17 @@ public class WorkoutManager {
         } finally {
             Files.deleteIfExists(temporaryFile);
         }
+    }
+
+    public void updateWorkout(Workout updated) throws IOException {
+        Workout current = findWorkout(updated.getworkoutid());
+        if (current == null) {
+            throw new IllegalArgumentException("Oh No! the workout with this id does not exist.");
+        }
+        current.setWorkoutName(updated.getWorkoutName());
+        current.setDate(updated.getDate());
+        current.setExercises(updated.getExercises());
+        saveWorkoutsOrThrow();
     }
 
     public void deleteWorkout(String id) throws IOException {

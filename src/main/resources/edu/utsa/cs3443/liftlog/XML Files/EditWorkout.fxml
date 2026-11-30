@@ -55,7 +55,7 @@
 
         <HBox spacing="16">
             <Button mnemonicParsing="false" text="Cancel"
-                    styleClass="cancel-button" />
+                    onAction="#handleCancel" styleClass="cancel-button" />
             <Button mnemonicParsing="false" text="Save Workout"
                     onAction="#handleSaveWorkout" styleClass="save-button" />
         </HBox>
