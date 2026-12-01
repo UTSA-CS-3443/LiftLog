@@ -39,7 +39,7 @@
                   <Insets bottom="5" top="5" />
                </VBox.margin>
                <graphic>
-                  <ImageView fitHeight="15" fitWidth="15">
+                  <ImageView fx:id="HomeLogo" fitHeight="15" fitWidth="15">
                      <Image url="@../images/HomeLogo.png" />
                   </ImageView>
                </graphic>
@@ -50,7 +50,7 @@
                   <Insets bottom="5" top="5" />
                </VBox.margin>
                <graphic>
-                  <ImageView fitHeight="15" fitWidth="15">
+                  <ImageView fx:id="AddWorkoutLogo" fitHeight="15" fitWidth="15">
                      <Image url="@../images/AddWorkoutLogo.png" />
                   </ImageView>
                </graphic>
@@ -61,7 +61,7 @@
                   <Insets bottom="5" top="5" />
                </VBox.margin>
                <graphic>
-                  <ImageView fitHeight="15" fitWidth="15">
+                  <ImageView fx:id="WorkoutHistoryLogo" fitHeight="15" fitWidth="15">
                      <Image url="@../images/HistoryLogo.png" />
                   </ImageView>
                </graphic>
@@ -72,7 +72,7 @@
                   <Insets bottom="5" top="5" />
                </VBox.margin>
                <graphic>
-                  <ImageView fitHeight="15" fitWidth="15">
+                  <ImageView fx:id="ConverterLogo" fitHeight="15" fitWidth="15">
                      <Image url="@../images/ConverterLogo.png" />
                   </ImageView>
                </graphic>
