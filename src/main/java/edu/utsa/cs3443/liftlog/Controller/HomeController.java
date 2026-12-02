@@ -3,8 +3,8 @@ package edu.utsa.cs3443.liftlog.Controller;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
-import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.ToggleButton;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.BorderPane;
 
@@ -27,9 +27,6 @@ public class HomeController {
 
     @FXML
     private VBox recentWorkoutsBox;
-
-    @FXML
-    private Button viewAllButton;
 
     private Utilities util = new Utilities();
     private WorkoutManager workoutManager = new WorkoutManager();
@@ -77,14 +74,12 @@ public class HomeController {
 
 
     @FXML
-    public void onViewAllClick(){
-        try{
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/edu/utsa/cs3443/liftlog/XML Files/History.fxml"));
-            Parent screen = loader.load();
-            BorderPane root = (BorderPane) anchor.getScene().getRoot();
-            root.setCenter(screen);
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
+    public void onViewAllClick() {
+        BorderPane root = (BorderPane) anchor.getScene().getRoot();
+
+        ToggleButton historyButton =
+                (ToggleButton) root.lookup("#HistoryButton");
+
+        historyButton.fire();
     }
 }

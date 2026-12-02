@@ -1,7 +1,12 @@
 package edu.utsa.cs3443.liftlog.model;
+import javafx.scene.control.ToggleButton;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;
+import java.util.Objects;
 
 public class Utilities {
 
@@ -16,6 +21,23 @@ public class Utilities {
         return date.format(formatter);
     }
 
-    //POTENTIAL AREA FOR CONVERTING POUNDS TO KILOS// KILOS TO POUNDS???
+    public void changeImage(ImageView imageView, String fileName) {
+        try {
+            imageView.setImage(new Image(
+                    Objects.requireNonNull(getClass().getResource("../images/" + fileName)).toExternalForm()
+            ));
+        }catch (Exception e){
+            e.printStackTrace();
+        }
+    }
+
+    public void changeButtonColor(ToggleButton button, String color, String textColor) {
+        button.setStyle(
+                "-fx-background-color: " + color + ";" +
+                        "-fx-background-radius: 5;" +
+                        "-fx-cursor: hand;" +
+                        "-fx-text-fill: " + textColor + ";"
+        );
+    }
 
 }
