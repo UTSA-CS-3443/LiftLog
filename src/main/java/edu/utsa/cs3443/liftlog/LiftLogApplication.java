@@ -18,7 +18,12 @@ public class LiftLogApplication extends Application {
         stage.show();
     }
 
-    public static void main(String[] args) {
+    /*public static void main(String[] args) {
         launch();
+    }*/
+    public static class Launcher {
+        public static void main(String[] args) {
+            Application.launch(LiftLogApplication.class, args);
+        }
     }
 }
